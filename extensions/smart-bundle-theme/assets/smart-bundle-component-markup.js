@@ -2,7 +2,7 @@ import { attributes, element, fillTemplate, mediaBox } from "./smart-bundle-dom.
 
 const SUMMARY_MEDIA = {
   className: "sb__media", imageClass: "sb__image", placeholderClass: "sb__image-placeholder",
-  size: 48, wrap: true, tagImage: true,
+  size: 72, wrap: true, tagImage: true,
 };
 const OPTION_MEDIA = {
   className: "sb__option-media", placeholderClass: "sb__option-placeholder", size: 160,
