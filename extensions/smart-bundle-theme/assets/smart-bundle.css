@@ -56,7 +56,7 @@
 .sb__summary--button:hover { background: rgba(18, 18, 18, 0.035); }
 .sb__summary--button:focus-visible,
 .sb__option:has(.sb__option-input:focus-visible),
-.sb__button:focus-visible { outline: 3px solid var(--sb-focus); outline-offset: -3px; }
+.sb__button:not([data-theme-button]):focus-visible { outline: 3px solid var(--sb-focus); outline-offset: -3px; }
 .sb__media,
 .sb__option-media {
   align-items: center;
@@ -217,7 +217,8 @@
   gap: 8px;
   margin-top: 12px;
 }
-.sb__button {
+.sb__button { width: 100%; }
+.sb__button:not([data-theme-button]) {
   background: rgb(var(--color-button, 18 18 18));
   border: 0;
   border-radius: 8px;
@@ -227,7 +228,6 @@
   font-weight: 600;
   min-height: 48px;
   padding: 12px 16px;
-  width: 100%;
 }
 .sb__button:disabled { cursor: not-allowed; opacity: 0.5; }
 .sb[data-state="submitting"] .sb__components,

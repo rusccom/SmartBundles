@@ -15,6 +15,7 @@ class SmartBundle extends HTMLElement {
     this.state = this.contractValid && this.inputs.every((input) => input.value) ? "incomplete" : "unavailable";
     this.bindEvents();
     this.guardForm();
+    this.adoptThemeButton();
     this.bindImageErrors();
     this.price.renderOptions();
     this.render();
@@ -92,6 +93,13 @@ class SmartBundle extends HTMLElement {
   guardForm() {
     this.formGuard = new window.SmartBundleFormGuard(this);
     this.formGuard.start();
+  }
+  adoptThemeButton() {
+    const native = this.productForm()?.querySelector('[name="add"], [type="submit"]');
+    const classes = [...(native?.classList ?? [])].filter((name) => !/^(sb-|js-)/.test(name));
+    if (!classes.length) return;
+    this.button.classList.add(...classes);
+    this.button.dataset.themeButton = "";
   }
   restoreNativeControls() {
     this.formGuard?.stop();
