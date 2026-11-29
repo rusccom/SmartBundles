@@ -242,10 +242,10 @@
   font-size: 0.75em;
   font-weight: 700;
   line-height: 1.3;
-  margin-inline: 4px 8px;
+  margin-inline: -3em 8px;
   padding: 3px 9px;
   position: relative;
-  top: -0.9em;
+  top: -1.9em;
   vertical-align: middle;
   white-space: nowrap;
 }
