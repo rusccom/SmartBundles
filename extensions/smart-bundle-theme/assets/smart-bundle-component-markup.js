@@ -67,12 +67,14 @@ function summaryMeta(selector, context) {
 function linePrice(selector, context) {
   const line = element("span", "sb__line");
   line.append(attributes(element("s", "sb__line-original"), { "data-line-original": true }));
+  const current = element("span", "sb__line-current");
+  current.append(attributes(element("span", "sb__line-price", context.priceMode === "fixed" ? "" : "—"),
+    { "data-line-price": true }));
   if (Number(selector.discountPercent) > 0) {
-    line.append(element("span", "sb__component-discount",
+    current.append(element("span", "sb-sticker sb__component-discount",
       fillTemplate(context.texts.discountBadgeTemplate, { discount: selector.discountPercent })));
   }
-  line.append(attributes(element("span", "sb__line-price", context.priceMode === "fixed" ? "" : "—"),
-    { "data-line-price": true }));
+  line.append(current);
   return line;
 }
 
