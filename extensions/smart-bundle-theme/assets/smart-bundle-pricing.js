@@ -150,7 +150,8 @@ function discountBadge(element, anchor) {
   const percent = bundleDiscount(element);
   if (!anchor || !percent) return null;
   const badge = document.createElement("span");
-  badge.className = "sb-sticker sb-price-discount";
+  badge.className = "sb-discount-tag sb-price-discount";
+  badge.style.setProperty("--sb-accent", getComputedStyle(element).getPropertyValue("--sb-accent"));
   badge.textContent = window.SmartBundleDom.fillTemplate(element.dataset.discountBadge, { discount: String(percent) });
   anchor.after(badge);
   return badge;
