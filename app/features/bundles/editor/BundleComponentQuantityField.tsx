@@ -5,7 +5,7 @@ export interface BundleComponentQuantityFieldProps {
 
 export function BundleComponentQuantityField({ quantity, onChange }: BundleComponentQuantityFieldProps) {
   return <span className="sb-quantity-field">
-    <span aria-hidden="true"><s-text>Quantity</s-text></span>
+    <span className="sb-field-label" aria-hidden="true"><s-text color="subdued">Quantity</s-text></span>
     <s-number-field label="Quantity" labelAccessibilityVisibility="exclusive"
       value={String(quantity)} min={1} max={2000} step={1}
       onChange={(event) => onChange(normalizeQuantity(Number(event.currentTarget.value)))} />

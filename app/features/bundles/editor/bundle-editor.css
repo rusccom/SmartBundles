@@ -19,46 +19,54 @@
   width: 100%;
 }
 
-.sb-component-header {
-  position: relative;
+.sb-component-row {
   display: grid;
   box-sizing: border-box;
-  grid-template-columns: 28px auto minmax(0, 1fr) 40px;
-  grid-template-areas:
-    "drag image heading remove"
-    "drag image controls .";
-  gap: 4px 16px;
+  grid-template-columns: 24px auto minmax(0, 1fr) auto 32px;
+  grid-template-areas: "drag image info controls remove";
+  gap: 8px 12px;
   align-items: center;
   padding: 8px 12px;
 }
 
-.sb-component-image {
-  grid-area: image;
-  align-self: start;
-  min-width: 0;
+.sb-component-columns .sb-component-row {
+  padding-block: 6px;
 }
 
-.sb-component-heading {
-  grid-area: heading;
+.sb-component-image {
+  grid-area: image;
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
-  align-items: baseline;
+}
+
+.sb-component-info {
+  grid-area: info;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
   min-width: 0;
 }
 
 .sb-component-title {
-  flex: 1 1 180px;
-  min-width: 0;
   overflow-wrap: anywhere;
+}
+
+.sb-component-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: center;
+}
+
+.sb-component-health:has(s-banner) {
+  padding: 0 12px 10px;
 }
 
 .sb-drag-handle {
   grid-area: drag;
   display: grid;
   box-sizing: border-box;
-  width: 28px;
-  height: 44px;
+  width: 24px;
+  height: 32px;
   padding: 0;
   border: 0;
   place-items: center;
@@ -86,23 +94,18 @@
 
 .sb-component-remove-action {
   grid-area: remove;
-  align-self: start;
   justify-self: end;
 }
 
 @container (max-width: 520px) {
-  .sb-component-header {
+  .sb-component-row {
+    grid-template-columns: 24px auto minmax(0, 1fr) 32px;
     grid-template-areas:
-      "drag image heading remove"
-      "drag controls controls .";
-    gap: 6px 12px;
+      "drag image info remove"
+      "drag controls controls controls";
   }
-}
 
-@container (max-width: 380px) {
-  .sb-component-header {
-    grid-template-columns: 24px auto minmax(0, 1fr) 40px;
-    gap: 6px 10px;
-    padding: 8px 10px;
+  .sb-component-columns {
+    display: none;
   }
 }

@@ -12,16 +12,17 @@ export interface BundleComponentHeaderProps extends BundleComponentCardProps {
 export function BundleComponentHeader(props: BundleComponentHeaderProps) {
   const imageUrl = props.selector.productImageUrl
     ?? props.selector.options.find((option) => option.imageUrl)?.imageUrl;
-  return <header className="sb-component-header">
+  return <div className="sb-component-row">
     {props.dragHandle}
     <div className="sb-component-image">
       <BundleProductThumbnail imageUrl={imageUrl} title={props.selector.productTitle} />
     </div>
-    <BundleComponentHeading selector={props.selector} currencyCode={props.currencyCode} locale={props.locale} />
-    <BundleComponentControls selector={props.selector} modalId={props.modalId} showDiscount={props.showDiscount}
+    <BundleComponentHeading selector={props.selector} modalId={props.modalId}
+      currencyCode={props.currencyCode} locale={props.locale} />
+    <BundleComponentControls selector={props.selector} showDiscount={props.showDiscount}
       onQuantity={(value) => props.onQuantity(props.index, value)}
       onDiscount={(value) => props.onDiscount(props.index, value)} />
     <BundleComponentRemoveAction index={props.index} productTitle={props.selector.productTitle}
       onRemove={props.onRemove} />
-  </header>;
+  </div>;
 }

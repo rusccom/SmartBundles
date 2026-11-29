@@ -5,7 +5,7 @@ export interface BundleComponentDiscountFieldProps {
 
 export function BundleComponentDiscountField(props: BundleComponentDiscountFieldProps) {
   return <span className="sb-discount-field">
-    <span aria-hidden="true"><s-text>Discount</s-text></span>
+    <span className="sb-field-label" aria-hidden="true"><s-text color="subdued">Discount</s-text></span>
     <s-number-field label="Discount" labelAccessibilityVisibility="exclusive" suffix="%" value={props.value}
       min={0} max={100} step={0.01} error={discountError(props.value)}
       onInput={(event) => props.onChange(event.currentTarget.value)} />

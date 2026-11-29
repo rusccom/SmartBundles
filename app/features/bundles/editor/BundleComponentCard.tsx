@@ -30,7 +30,7 @@ export function BundleComponentCard(props: BundleComponentCardProps) {
     <article ref={setNodeRef} style={style} className={className}>
       <s-box background="base" borderColor="base" borderWidth={props.index ? "base none none" : "none"}>
         <BundleComponentHeader {...props} modalId={modalId} dragHandle={dragHandle} />
-        <BundleComponentHealth selector={props.selector} />
+        <div className="sb-component-health"><BundleComponentHealth selector={props.selector} /></div>
       </s-box>
     </article>
     {!isSimpleBundleComponent(props.selector)

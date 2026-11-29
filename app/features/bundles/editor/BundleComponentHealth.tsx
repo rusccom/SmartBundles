@@ -14,6 +14,7 @@ function componentMessage(selector: EditorSelector): string | undefined {
   if (!selector.options.some(({ allowed }) => allowed)) {
     return "No selected variants remain. Choose variants to make this bundle available again. New variants are not selected automatically.";
   }
+  if (selector.missingVariantCount === 1) return "1 previously selected variant was removed from Shopify. Remaining selections are preserved.";
   if (selector.missingVariantCount) return `${selector.missingVariantCount} previously selected variants were removed from Shopify. Remaining selections are preserved.`;
   return undefined;
 }
