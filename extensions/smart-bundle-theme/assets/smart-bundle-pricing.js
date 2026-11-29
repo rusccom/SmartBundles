@@ -42,14 +42,16 @@ function optionText(element, input, context) {
   return formatMinor(current, context) || element.dataset.priceUnavailable;
 }
 
-function lineText(element, component, input, context) {
-  if (element.dataset.priceMode === "fixed") return "";
-  if (!input || !context) return "—";
-  const unit = discountedActiveMinor(
-    inputSourceMinor(input, context), context, componentDiscount(component), bundleDiscount(element));
-  const total = unit === null ? null : unit * Number(component.dataset.quantity);
-  return formatMinor(Number.isSafeInteger(total) ? total : null, context)
-    || element.dataset.priceUnavailable;
+function lineTexts(element, component, input, context) {
+  if (element.dataset.priceMode === "fixed") return { current: "", original: "" };
+  if (!input || !context) return { current: "—", original: "" };
+  const source = inputSourceMinor(input, context);
+  const quantity = Number(component.dataset.quantity);
+  const unit = discountedActiveMinor(source, context, componentDiscount(component), bundleDiscount(element));
+  const total = unit === null ? null : unit * quantity;
+  const current = formatMinor(Number.isSafeInteger(total) ? total : null, context) || element.dataset.priceUnavailable;
+  const discounted = total !== null && total < source * quantity;
+  return { current, original: discounted ? formatMinor(source * quantity, context) : "" };
 }
 
 function totals(element, components, context, complete) {
@@ -178,8 +180,9 @@ class SmartBundlePriceController {
   }
 
   renderLine(component, input) {
-    component.querySelector("[data-line-price]").textContent = lineText(
-      this.element, component, input, this.context);
+    const line = lineTexts(this.element, component, input, this.context);
+    component.querySelector("[data-line-price]").textContent = line.current;
+    component.querySelector("[data-line-original]").textContent = line.original;
   }
 
   render(components, complete) {
