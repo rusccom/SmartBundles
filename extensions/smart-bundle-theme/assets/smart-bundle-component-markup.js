@@ -37,11 +37,17 @@ function initialLabel(selector, simple, context) {
 }
 
 function summaryContent(selector, first, context, label) {
-  return [
-    mediaBox({ ...SUMMARY_MEDIA, url: first.imageUrl }),
-    summaryCopy(selector, label),
-    summaryMeta(selector, context),
-  ];
+  return [mediaCell(selector, first, context), summaryCopy(selector, label), summaryMeta(selector, context)];
+}
+
+function mediaCell(selector, first, context) {
+  const cell = element("span", "sb__media-cell");
+  cell.append(mediaBox({ ...SUMMARY_MEDIA, url: first.imageUrl }));
+  if (selector.quantity > 1) {
+    cell.append(element("span", "sb__quantity",
+      fillTemplate(context.texts.quantityTemplate, { quantity: selector.quantity })));
+  }
+  return cell;
 }
 
 function summaryCopy(selector, label) {
@@ -62,9 +68,6 @@ function summaryMeta(selector, context) {
       fillTemplate(texts.discountBadgeTemplate, { discount: selector.discountPercent })));
   }
   meta.append(linePrice(context));
-  if (selector.quantity > 1) {
-    meta.append(element("span", "sb__quantity", fillTemplate(texts.quantityTemplate, { quantity: selector.quantity })));
-  }
   return meta;
 }
 

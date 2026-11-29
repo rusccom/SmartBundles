@@ -130,8 +130,24 @@
 }
 .sb__line-original { color: var(--sb-muted); font-size: 0.875em; }
 .sb__line-price { font-size: 1.125em; font-weight: 700; }
-.sb__quantity,
 .sb__hint { color: var(--sb-muted); font-size: 0.875em; }
+.sb__media-cell { display: block; position: relative; }
+.sb__quantity {
+  background: rgba(18, 18, 18, 0.72);
+  border: 2px solid var(--sb-surface);
+  border-radius: 999px;
+  box-sizing: border-box;
+  color: #fff;
+  font-size: 0.75em;
+  font-weight: 700;
+  line-height: 18px;
+  min-width: 24px;
+  padding: 0 6px;
+  position: absolute;
+  right: -6px;
+  text-align: center;
+  top: -6px;
+}
 .sb__chevron {
   background: rgba(18, 18, 18, 0.05);
   border-radius: 50%;
