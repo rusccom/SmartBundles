@@ -144,6 +144,16 @@ function originalPrice(container) {
     || container.querySelector(".price--on-sale .price__sale .price-item--regular");
 }
 
+function discountBadge(element, anchor) {
+  const percent = bundleDiscount(element);
+  if (!anchor || !percent) return null;
+  const badge = document.createElement("span");
+  badge.className = "sb-price-discount";
+  badge.textContent = window.SmartBundleDom.fillTemplate(element.dataset.discountBadge, { discount: String(percent) });
+  anchor.after(badge);
+  return badge;
+}
+
 class SmartBundlePriceController {
   constructor(element) {
     this.element = element;
@@ -153,6 +163,7 @@ class SmartBundlePriceController {
     this.nativeOriginal = container ? originalPrice(container) : null;
     this.nativeCurrentText = this.nativeCurrent?.textContent;
     this.nativeOriginalText = this.nativeOriginal?.textContent;
+    this.badge = discountBadge(element, this.nativeCurrent);
   }
 
   validContract(inputs) {
@@ -187,6 +198,7 @@ class SmartBundlePriceController {
   }
 
   destroy() {
+    this.badge?.remove();
     if (this.nativeCurrent && this.nativeCurrentText !== undefined) {
       this.nativeCurrent.textContent = this.nativeCurrentText;
     }

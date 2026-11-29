@@ -22,7 +22,7 @@ export const STOREFRONT_TEXT_FIELDS: StorefrontTextFieldDefinition[] = [
   field("quantityTemplate", "Quantity", "Selection", 80, { tokens: ["__quantity__"] }),
   field("soldOut", "Sold out", "Selection", 80),
   field("optionUnavailable", "No variants available", "Selection", 120),
-  field("discountBadgeTemplate", "Component discount badge", "Pricing", 80, { tokens: ["__discount__"] }),
+  field("discountBadgeTemplate", "Discount badge", "Pricing", 80, { tokens: ["__discount__"] }),
   field("priceUnavailable", "Price unavailable", "Pricing", 120),
   field("bundleUnavailable", "Bundle unavailable", "Errors and availability", 120),
   field("addError", "Add to cart error", "Errors and availability", 240, { multiline: true }),

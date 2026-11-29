@@ -100,6 +100,7 @@ function textDataset(texts) {
     addedStatus: texts.addedStatus,
     addError: texts.addError,
     addLabel: texts.buttonLabel,
+    discountBadge: texts.discountBadgeTemplate,
   };
 }
 
