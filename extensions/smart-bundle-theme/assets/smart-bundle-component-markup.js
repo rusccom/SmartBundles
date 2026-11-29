@@ -57,24 +57,22 @@ function summaryCopy(selector, label) {
 function summaryMeta(selector, context) {
   const { texts } = context;
   const meta = element("span", "sb__summary-meta");
-  meta.append(linePrice(selector, context));
+  if (Number(selector.discountPercent) > 0) {
+    meta.append(element("span", "sb-sticker sb__component-discount",
+      fillTemplate(texts.discountBadgeTemplate, { discount: selector.discountPercent })));
+  }
+  meta.append(linePrice(context));
   if (selector.quantity > 1) {
     meta.append(element("span", "sb__quantity", fillTemplate(texts.quantityTemplate, { quantity: selector.quantity })));
   }
   return meta;
 }
 
-function linePrice(selector, context) {
+function linePrice(context) {
   const line = element("span", "sb__line");
   line.append(attributes(element("s", "sb__line-original"), { "data-line-original": true }));
-  const current = element("span", "sb__line-current");
-  current.append(attributes(element("span", "sb__line-price", context.priceMode === "fixed" ? "" : "—"),
+  line.append(attributes(element("span", "sb__line-price", context.priceMode === "fixed" ? "" : "—"),
     { "data-line-price": true }));
-  if (Number(selector.discountPercent) > 0) {
-    current.append(element("span", "sb-sticker sb__component-discount",
-      fillTemplate(context.texts.discountBadgeTemplate, { discount: selector.discountPercent })));
-  }
-  line.append(current);
   return line;
 }
 

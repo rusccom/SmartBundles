@@ -252,13 +252,9 @@
   top: -1.9em;
   vertical-align: middle;
 }
-.sb__line-current { position: relative; }
-.sb__summary-meta:has(.sb__component-discount) { align-self: end; }
 .sb__component-discount {
-  bottom: 70%;
   font-size: 0.6875em;
-  position: absolute;
-  right: -6px;
+  margin-bottom: 8px;
 }
 .sb-native-submit--hidden { display: none !important; }
 .sb__visually-hidden {
