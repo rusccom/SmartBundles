@@ -58,7 +58,7 @@ function summaryMeta(selector, context) {
   const { texts } = context;
   const meta = element("span", "sb__summary-meta");
   if (Number(selector.discountPercent) > 0) {
-    meta.append(element("span", "sb-sticker sb__component-discount",
+    meta.append(element("span", "sb__component-discount",
       fillTemplate(texts.discountBadgeTemplate, { discount: selector.discountPercent })));
   }
   meta.append(linePrice(context));
