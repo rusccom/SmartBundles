@@ -93,7 +93,8 @@
     "p-map": "^4.0.0",
     "happy-dom": "$happy-dom",
     "@prisma/config": {
-      "deepmerge-ts": "8.0.2"
+      "deepmerge-ts": "8.0.2",
+      "effect": "3.22.5"
     }
   }
 }
