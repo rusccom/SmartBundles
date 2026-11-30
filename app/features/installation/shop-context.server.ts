@@ -5,7 +5,6 @@ import { parseStoredStorefrontTexts } from "../settings/storefront-text-validati
 import { writeStorefrontTexts } from "../settings/storefront-texts-metafield.server";
 import type { AdminClient } from "../shopify/admin-api.server";
 import { adminRequest, assertNoUserErrors } from "../shopify/admin-api.server";
-import { ensureCheckoutValidation } from "./checkout-validation.server";
 
 const SHOP_QUERY = `#graphql
   query SmartBundleShopContext {
@@ -56,7 +55,6 @@ export async function ensureShopContext(admin: AdminClient, domain: string) {
   if (cached) return cached;
   const context = await adminRequest<ShopQuery>(admin, SHOP_QUERY);
   const transform = await ensureTransform(admin, context);
-  await ensureCheckoutValidation(admin, domain);
   const shop = await persistContext(context, transform);
   if (!context.currentAppInstallation.storefrontTexts) {
     await writeStorefrontTexts(admin, parseStoredStorefrontTexts(shop.storefrontTexts));
