@@ -52,47 +52,47 @@ test("supports Shopify's four-letter USDC currency code", () => {
   assert.equal(mergedTotal(dynamicInput("USDC")), 56);
 });
 
-test("rejects an aggregate quantity above the Shopify limit", () => {
+test("skips an aggregate quantity above the Shopify limit", () => {
   const runtime = quantityRuntime();
-  assert.throws(() => run(selection(["101", "101", "103", "104"]), runtime));
+  assert.deepEqual(run(selection(["101", "101", "103", "104"]), runtime).operations, []);
 });
 
-test("rejects missing or malformed selections", () => {
+test("skips missing or malformed selections", () => {
   const fixedDiscount = validRuntime();
   fixedDiscount.s[0].d = "1";
-  assert.throws(() => run(undefined));
-  assert.throws(() => run("not-json"));
-  assert.throws(() => run(JSON.stringify({ rv: 1, s: [] })));
-  assert.throws(() => run(selection(VARIANTS), fixedDiscount));
+  assert.deepEqual(run(undefined).operations, []);
+  assert.deepEqual(run("not-json").operations, []);
+  assert.deepEqual(run(JSON.stringify({ rv: 1, s: [] })).operations, []);
+  assert.deepEqual(run(selection(VARIANTS), fixedDiscount).operations, []);
   const missing = dynamicInput();
   missing.cart.lines.pop();
-  assert.throws(() => cartTransformRun(missing));
+  assert.deepEqual(cartTransformRun(missing).operations, []);
 });
 
-test("rejects forged variants", () => {
-  assert.throws(() => run(selection(["101", "102", "103", "999"])));
+test("skips forged variants", () => {
+  assert.deepEqual(run(selection(["101", "102", "103", "999"])).operations, []);
   const forged = dynamicInput();
   forged.cart.lines[0].merchandise.id = component("999").merchandiseId;
   forged.cart.lines[0].merchandise.bundleMemberships = null;
-  assert.throws(() => cartTransformRun(forged));
+  assert.deepEqual(cartTransformRun(forged).operations, []);
 });
 
-test("rejects a different cart-line parent variant", () => {
+test("skips a different cart-line parent variant", () => {
   const input = inputFor(selection(VARIANTS));
   input.cart.lines[0].merchandise.id = "gid://shopify/ProductVariant/901";
-  assert.throws(() => cartTransformRun(input));
+  assert.deepEqual(cartTransformRun(input).operations, []);
 });
 
-test("rejects runtime without the pinned parent", () => {
+test("skips runtime without the pinned parent", () => {
   const runtime = validRuntime();
   delete runtime.p;
-  assert.throws(() => run(selection(VARIANTS), runtime));
+  assert.deepEqual(run(selection(VARIANTS), runtime).operations, []);
 });
 
-test("rejects more than 150 selectors", () => {
+test("skips more than 150 selectors", () => {
   const runtime = repeatedRuntime(151);
   const choices = Array.from({ length: 151 }, (_, index) => String(1_000 + index));
-  assert.throws(() => run(selection(choices), runtime));
+  assert.deepEqual(run(selection(choices), runtime).operations, []);
 });
 
 function run(attribute, runtime = validRuntime()) {

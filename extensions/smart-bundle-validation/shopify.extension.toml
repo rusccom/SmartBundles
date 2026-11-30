@@ -1,0 +1,17 @@
+api_version = "2026-10"
+
+[[extensions]]
+name = "Smart Bundle Validation"
+handle = "smart-bundle-validation"
+type = "function"
+uid = "e2c37a0a-43bb-08f4-ef1e-781d317585a27f578c4b"
+description = "Blocks checkout when a bundle in the cart no longer matches its current setup"
+
+  [[extensions.targeting]]
+  target = "cart.validations.generate.run"
+  input_query = "src/cart_validations_generate_run.graphql"
+  export = "_start"
+
+  [extensions.build]
+  command = "node build.mjs"
+  path = "dist/function.wasm"

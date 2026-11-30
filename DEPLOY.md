@@ -51,7 +51,7 @@ npm run check
 3. `test` — тесты Cart Transform функции (workspace `smart-bundle-transform`)
 4. `check:theme` — `shopify theme check` по theme extension
 5. `check:theme-js` — `node --check` по каждому JS-ассету витрины
-6. `function:build` — сборка `dist/function.wasm`
+6. `function:build` — сборка `dist/function.wasm` обеих функций
 7. `build` — `react-router build`
 
 Ровно это же гоняет CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) на каждый push и PR, плюс `prisma validate` и `prisma generate`.
@@ -71,6 +71,7 @@ npm run deploy
 - **Конфиг приложения** из [shopify.app.toml](shopify.app.toml): `application_url`, `redirect_urls`, `access_scopes`, подписки на вебхуки (api_version `2026-07`), определения метаполей `bundle_id` / `bundle_runtime` / `bundle_presentation`
 - **Theme extension** `smart-bundle-theme` (uid `e54b3924-…`) — блок `smart-bundle.liquid`, все ассеты из `assets/`, локали
 - **Cart Transform функция** `smart-bundle-transform` (uid `75ab75d8-…`) — `dist/function.wasm`
+- **Функция проверки корзины** `smart-bundle-validation` (uid `e2c37a0a-…`) — `dist/function.wasm`; блокирует оформление заказа с устаревшим бандлом, подключается приложением через `validationCreate`
 
 Нюансы:
 

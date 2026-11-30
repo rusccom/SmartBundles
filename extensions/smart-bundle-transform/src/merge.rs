@@ -1,18 +1,18 @@
-use crate::{input::line::Line, member::Member, membership, pricing, BundleResult};
+use crate::{input::line::Line, member::Member, membership, pricing, skip, BundleResult};
 use crate::output::{cart_line::CartLine, merge::Merge, merge_operation::MergeOperation, operation::Operation};
 use serde_json::json;
 use std::collections::{BTreeMap, BTreeSet};
 
-pub fn operations(lines: &[Line]) -> BundleResult<Vec<Operation>> {
+pub fn operations(lines: &[Line]) -> Vec<Operation> {
     let mut groups: BTreeMap<(String, String), Vec<Member<'_>>> = BTreeMap::new();
     for line in lines {
         if line.merchandise.typename != "ProductVariant" || line.bundle_selection.is_none() { continue; }
         if line.merchandise.product.bundle_runtime.is_some() { continue; }
-        let member = membership::read(line)?;
+        let Some(member) = membership::read(line).map_or_else(skip, Some) else { continue; };
         let key = (member.marker.b.clone(), member.marker.g.clone());
         groups.entry(key).or_default().push(member);
     }
-    groups.values().map(|members| operation(members)).collect()
+    groups.values().filter_map(|members| operation(members).map_or_else(skip, Some)).collect()
 }
 
 fn operation(members: &[Member<'_>]) -> BundleResult<Operation> {
